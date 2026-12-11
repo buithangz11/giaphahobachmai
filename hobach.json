@@ -5,9 +5,9 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796971280475,
+ "updated": 1796971302812,
  "people": [
-  {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934","father":"pmxim9sjyxm2","mother":"pmximaraxhqw"},
+  {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934","father":"pmxim9sjyxm2"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
   {"id":"b3s","name":"Bạch Thị Diệu","gender":"f","birth":"21/6/1966","spouses":["b3"],"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","father":"bach1","order":3},
   {"id":"b11","name":"Bùi Văn Thắng","gender":"m","birth":"12/6/1987","father":"b3","mother":"b3s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b11s"]},
@@ -58,7 +58,6 @@
   {"id":"pmxim9sjyxm2","name":"Bạch Công Tệt","gender":"m"},
   {"id":"pmxim9znjvu7","name":"Bùi Thị À","gender":"f","spouses":["pmxim9sjyxm2"]},
   {"id":"pmxima9n3e6r","name":"Bùi Văn","gender":"m"},
-  {"id":"pmximagbjt4k","name":"Bùi thị","gender":"f"},
-  {"id":"pmximaraxhqw","name":"Bùi Thị C","gender":"f"}
+  {"id":"pmximagbjt4k","name":"Bùi thị","gender":"f"}
  ]
 }
