@@ -5,11 +5,11 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796970410700,
+ "updated": 1796970422754,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
-  {"id":"b3s","name":"Bạch Thị Diệu","gender":"f","birth":"21/6/1966","spouses":["b3"],"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","father":"bach1"},
+  {"id":"b3s","name":"Bạch Thị Diệu","gender":"f","birth":"21/6/1966","spouses":["b3"],"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","father":"bach1","order":3},
   {"id":"b11","name":"Bùi Văn Thắng","gender":"m","birth":"12/6/1987","father":"b3","mother":"b3s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b11s"]},
   {"id":"b11s","name":"Bùi Thị Hiếu","gender":"f","birth":"12/01/1987","spouses":["b11"],"order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"- Nơi sinh: Đồng Nang, Đông Bắc, Hòa Bình (Thôn Dạnh, xã Mường Động, tỉnh Phú Thọ)"},
   {"id":"b12","name":"Bùi Thu Phương","gender":"f","birth":"21/10/2012","father":"b11","mother":"b11s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ"},
