@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796971158919,
+ "updated": 1796971171461,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -50,6 +50,7 @@
   {"id":"pmxim6vbaxiw","name":"Bùi Văn Tán","gender":"m","birth":"1963","spouses":["pmxilulqd742"]},
   {"id":"pmxim74gfxnd","name":"Bùi Thị","gender":"m","birth":"2026","father":"pmxim6jbx9as","order":1},
   {"id":"pmxim7d09xgg","name":"Bùi Thị","gender":"f","spouses":["pmxim6jbx9as"]},
-  {"id":"pmxim84ax0uq","name":"Bùi Thị Nguyệt","gender":"m","birth":"1998","mother":"pmxiluwimbyi","order":1}
+  {"id":"pmxim84ax0uq","name":"Bùi Thị Nguyệt","gender":"f","birth":"1998","mother":"pmxiluwimbyi","order":1},
+  {"id":"pmxim8c0h9lz","name":"Bùi Hải Đăng","gender":"m","birth":"2003","mother":"pmxiluwimbyi"}
  ]
 }
