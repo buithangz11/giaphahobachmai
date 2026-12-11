@@ -40,7 +40,7 @@ nav small{font-size:12px;background:var(--vang);color:#3A2400;border-radius:9px;
 header .phai{margin-left:auto;display:flex;gap:10px;align-items:center}
 header .picker{width:210px}
 header .picker input[type=search]:not([type=x]){background:var(--son2);border-color:#5673A3;color:#fff}
-header .picker input::placeholder{color:#E9B9AB}
+header .picker input::placeholder{color:#A9BCDA}
 
 /* nút */
 .nut{border:1px solid var(--vien);background:var(--giay);border-radius:6px;padding:7px 13px;font-weight:500;min-height:40px;white-space:nowrap}
@@ -276,9 +276,16 @@ dialog .cuoi{padding:14px 28px;border-color:var(--men2)}
   body:not(.intree) header nav,body:not(.intree) .phai,body:not(.intree) #editbar,body:not(.intree) .loc,body:not(.intree) .tren button,body:not(.intree) #panel{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#ben{display:flex;gap:4px;flex:none;padding:6px 20px 0;background:#13243F}
+#ben a{padding:7px 18px 8px;border-radius:9px 9px 0 0;color:#FFF6E6;opacity:.75;font-weight:500;font-size:15px;line-height:1.4;text-decoration:none;white-space:nowrap}
+#ben a:hover{opacity:1;background:#ffffff1c}
+#ben a[aria-current]{opacity:1;background:#2B4C80;font-weight:600;box-shadow:inset 0 3px var(--vang)}
+@media (max-width:700px){#ben{padding:6px 8px 0}#ben a{flex:1;text-align:center;padding:8px 4px 9px}}
+@media print{#ben{display:none}}
 </style>
 </head>
 <body>
+<div id="ben" role="navigation" aria-label="Chọn gia phả"><a href="https://buithangz11.github.io/giapha/">Gia phả bên nội</a><a href="https://buithangz11.github.io/giaphahobachmai/" aria-current="page">Gia phả bên ngoại</a></div>
 <header>
   <div id="seal" aria-hidden="true"></div>
   <div class="ten"><h1 id="title">Gia phả</h1><p id="sub"></p></div>
@@ -310,12 +317,8 @@ dialog .cuoi{padding:14px 28px;border-color:var(--men2)}
 <script>
 'use strict';
 /* ============ CẤU HÌNH ============ */
-const REPO_MAC_DINH={owner:'buithangz11',repo:'giapha',branch:'main'};
-const TEP='giapha.json';
-// Mỗi gia phả nằm trong một thư mục của kho: thư mục gốc là họ Bùi, bach/ là họ Bạch. Tài khoản dùng chung ở thư mục gốc.
-const MUC_GOC='bach/';
-const MUC=location.protocol==='file:'?MUC_GOC:location.pathname.split('/').slice(2,-1).map(x=>x+'/').join('');
-const KHO='giapha'+(MUC?'-'+MUC.slice(0,-1):'');
+const REPO_MAC_DINH={owner:'buithangz11',repo:'giaphahobachmai',branch:'main'};
+const TEP='hobach.json'; // không dùng tên giapha.json để không lẫn với gia phả họ Bùi
 
 /* ============ TIỆN ÍCH ============ */
 const $=s=>document.querySelector(s);
@@ -456,8 +459,8 @@ function vaiText(id){
 /* Sửa dữ liệu */
 function sua(fn){undo.push(JSON.stringify(data));if(undo.length>60)undo.shift();fn(data);luuNhap();henGio();render()}
 function luuNhap(){
-  if(soThayDoi()===0)LS.del(KHO+'.nhap');
-  else if(!LS.set(KHO+'.nhap',{base,data}))toast('Trình duyệt hết chỗ lưu nháp. Hãy lưu lên GitHub ngay.',7000);
+  if(soThayDoi()===0)LS.del('giaphahobach.nhap');
+  else if(!LS.set('giaphahobach.nhap',{base,data}))toast('Trình duyệt hết chỗ lưu nháp. Hãy lưu lên GitHub ngay.',7000);
 }
 function soThayDoi(){
   const B=new Map(base.people.map(p=>[p.id,JSON.stringify(p)]));let n=0;
@@ -579,7 +582,7 @@ const XH=(()=>{
 
 /* ============ GITHUB ============ */
 const GH={
-  cfg(){return LS.get('giapha.gh')||SS.get('giapha.gh')},
+  cfg(){return LS.get('giaphahobach.gh')||SS.get('giaphahobach.gh')},
   macdinh(){const m=/^([\w-]+)\.github\.io$/.exec(location.hostname),r=location.pathname.split('/')[1];
     return m?{owner:m[1],repo:r||location.hostname,branch:'main'}:{...REPO_MAC_DINH}},
   async goi(path,opt={},cfg=this.cfg()){
@@ -592,7 +595,7 @@ const GH={
   ma(t){const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)},
   giai(b){return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)))},
   async doc(cfg=this.cfg(),ref){
-    try{const j=await this.goi(`/contents/${MUC+TEP}?ref=${encodeURIComponent(ref||cfg.branch)}`,{},cfg);
+    try{const j=await this.goi(`/contents/${TEP}?ref=${encodeURIComponent(ref||cfg.branch)}`,{},cfg);
       const text=j.content?this.giai(j.content):this.giai((await this.goi('/git/blobs/'+j.sha,{},cfg)).content);
       return{sha:j.sha,data:chuan(JSON.parse(text))}}
     catch(e){if(e.status!==404)throw e;await this.goi('',{},cfg);return null} // kho có nhưng chưa có tệp
@@ -602,7 +605,7 @@ const GH={
 const xep=o=>'{\n'+Object.entries(o).filter(([k])=>k!=='people').map(([k,v])=>` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')+',\n "people": [\n'+o.people.map(p=>'  '+JSON.stringify(p)).join(',\n')+'\n ]\n}\n';
 let dangLuu=false,henLuu=0,loiLuu='';
 const anhTam=new Map();
-const RAW=(m=MUC)=>{const c=GH.macdinh();return`https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/${m}`};
+const RAW=()=>{const c=GH.macdinh();return`https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/`};
 const anhSrc=p=>anhTam.get(p.photo)||p.photo;
 // ảnh vừa tải lên cần khoảng 1 phút mới có trên trang, trong lúc đó lấy thẳng từ kho
 const anhLoi=(p,k)=>e=>{const x=e.target;if(x.dataset.thu||/^data:/.test(p.photo))return x.remove();x.dataset.thu=1;x.setAttribute(k,RAW()+p.photo)};
@@ -617,14 +620,14 @@ async function luuGitHub(tuDong=false){
   try{
     for(const p of gui.people)if(p.photo&&p.photo.startsWith('data:')){
       const path=`anh/${p.id.replace(/[^\w-]/g,'')}-${Date.now()}.jpg`;
-      await GH.ghi(MUC+path,p.photo.split(',')[1],`Thêm ảnh: ${p.name}`);anhTam.set(path,p.photo);p.photo=path;
+      await GH.ghi(path,p.photo.split(',')[1],`Thêm ảnh: ${p.name}`);anhTam.set(path,p.photo);p.photo=path;
     }
     let out,tron;
     for(let lan=0;;lan++){
       const r=await GH.doc();out=gui;tron=false;
       if(r&&xep(r.data)!==xep(chuan(clone(base)))){out=gop(base,gui,r.data);tron=true}
       out={...out,updated:Date.now()};
-      try{await GH.ghi(MUC+TEP,GH.ma(xep(out)),`Cập nhật gia phả (${n} thay đổi)${GH.cfg().user?' - '+GH.cfg().user:''}`,r?.sha);break}
+      try{await GH.ghi(TEP,GH.ma(xep(out)),`Cập nhật gia phả (${n} thay đổi)${GH.cfg().user?' - '+GH.cfg().user:''}`,r?.sha);break}
       catch(e){if(lan>1||![409,422].includes(e.status))throw e}
     }
     const suaThem=JSON.stringify(data)!==JSON.stringify(chup);
@@ -678,9 +681,9 @@ function ketNoi(xong,{doiMa}={}){
   ],[{t:'Để sau'},{t:'Kết nối',cls:'chinh',submit:true,run:noi}],{cls:'noi-gh'});
   t.addEventListener('input',()=>{if(/^(github_pat_\w{60,}|ghp_\w{36,})$/.test(t.value.trim()))d.querySelector('.cuoi .chinh').click()});
 }
-function nhoCfg(cfg,nho){SS.del('giapha.gh');LS.del('giapha.gh');(nho?LS:SS).set('giapha.gh',cfg);loiLuu=''}
+function nhoCfg(cfg,nho){SS.del('giaphahobach.gh');LS.del('giaphahobach.gh');(nho?LS:SS).set('giaphahobach.gh',cfg);loiLuu=''}
 async function vaoSua(d,xong){
-  const n=LS.get(KHO+'.nhap');
+  const n=LS.get('giaphahobach.nhap');
   if(d){
     let b0=null,m0=null;
     if(soThayDoi()>0){b0=base;m0=data}
@@ -716,7 +719,7 @@ async function docTK(cfg=GH.cfg()){
   try{const j=await GH.goi(`/contents/${TEP_TK}?ref=${encodeURIComponent(c.branch)}`,{},c);return{sha:j.sha,ds:JSON.parse(GH.giai(j.content)).ds||[]}}
   catch(e){
     if(e.status===404)return{ds:[]};
-    if(!cfg)for(const u of[(MUC&&'../')+TEP_TK,RAW('')+TEP_TK])try{const x=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(x.ok)return{ds:(await x.json()).ds||[]}}catch{}
+    if(!cfg)for(const u of[TEP_TK,RAW()+TEP_TK])try{const x=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(x.ok)return{ds:(await x.json()).ds||[]}}catch{}
     throw e}
 }
 async function luuTK(fn,msg){
@@ -773,7 +776,7 @@ function formTK({ten='',vai='sua',datLai=false,dau=false}={}){
       const vv=dau?'chu':datLai?vai:ql.checked?'chu':'sua';
       const moi=await MA.tao(n,m.value,vv,c.token);
       await luuTK(ds=>{if(!datLai&&ds.some(x=>cungTen(x.ten,n)))throw new Error('Đã có tài khoản tên này.');return[...ds.filter(x=>!cungTen(x.ten,n)),moi]},(datLai?'Đổi mật khẩu: ':'Thêm tài khoản: ')+n);
-      if(dau||!c.user&&vv==='chu'&&!datLai)nhoCfg({...c,user:n,vai:vv},!!LS.get('giapha.gh'));
+      if(dau||!c.user&&vv==='chu'&&!datLai)nhoCfg({...c,user:n,vai:vv},!!LS.get('giaphahobach.gh'));
       const thu=`Gia phả: ${location.protocol==='file:'?'https://'+c.owner+'.github.io/'+c.repo+'/':location.origin+location.pathname}\nTài khoản: ${n}\nMật khẩu: ${m.value}`;
       setTimeout(()=>hop(datLai?'Đã đổi mật khẩu':'Đã tạo tài khoản',[h('p.mau.thu',thu),h('p','Hãy ghi lại mật khẩu ngay. Không ai xem lại được, chỉ có thể đặt mật khẩu mới.')],[{t:'Chép',async run(){try{await navigator.clipboard.writeText(thu);toast('Đã chép.')}catch{toast('Không chép được, bạn hãy ghi lại.')}return false}},{t:'Xong',cls:'chinh'}]));
     }catch(e){loi.textContent=e.message;loi.hidden=false;return false}
@@ -801,11 +804,15 @@ async function nhacTK(){ // chủ gia phả vào bằng mã mà chưa có tài k
   const c=GH.cfg();if(daNhac||!c||c.user)return;daNhac=true;
   try{const{ds}=await docTK();if(!ds.length&&editing)formTK({ten:'admin',vai:'chu',dau:true})}catch{}
 }
-function batSua(){editing=true;SS.set(KHO+'.sua',1);render();setTimeout(nhacTK,600)}
-function moSua(){GH.cfg()?batSua():dangNhap()}
+function batSua(){editing=true;SS.set('giaphahobach.sua',1);render();setTimeout(nhacTK,600)}
+async function moSua(){
+  if(GH.cfg())return batSua();
+  let ds=null;try{({ds}=await docTK(null))}catch{}
+  ds&&!ds.length?ketNoi():dangNhap(); // chưa có tài khoản nào thì mời chủ gia phả tạo
+}
 async function lichSu(){
   const cfg=GH.cfg()||GH.macdinh();
-  let L;try{L=await GH.goi(`/commits?path=${MUC+TEP}&per_page=30&sha=${encodeURIComponent(cfg.branch)}`,{},cfg)}catch(e){toast(e.message,6000);return}
+  let L;try{L=await GH.goi(`/commits?path=${TEP}&per_page=30&sha=${encodeURIComponent(cfg.branch)}`,{},cfg)}catch(e){toast(e.message,6000);return}
   const d=hop('Lịch sử sửa đổi',L.length?h('ul.ds',L.map((c,i)=>h('li',h('div',new Date(c.commit.author.date).toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'}),h('div',{style:'color:var(--muc2);font-size:14px'},c.commit.message.split('\n')[0])),
     i?h('button.nut.nho',{type:'button',onclick:async()=>{try{const r=await GH.doc(cfg,c.sha);if(!r)return;sua(()=>{data=r.data});d.close();toast('Đã mở bản cũ. Bấm “Lưu lên GitHub” nếu muốn dùng lại bản này.',6000)}catch(e){toast(e.message,6000)}}},'Lấy lại bản này'):h('span',{style:'color:var(--muc2)'},'Bản hiện tại')))):h('p','Chưa có lần lưu nào.'),[{t:'Đóng'}]);
 }
@@ -1036,7 +1043,7 @@ function picker({value=null,onpick,placeholder='Gõ tên để tìm',clear=false
 }
 
 /* ============ BẢNG THÔNG TIN ============ */
-let toi=LS.get(KHO+'.toi');
+let toi=LS.get('giaphahobach.toi');
 function chon(id,{den=false}={}){
   sel=id&&P.has(id)?id:null;
   if(sel&&den){if(tab!=='tree')doiTab('tree');if(!UNITS.some(u=>u.rows.includes(sel))){collapsed.clear();veCay();if(!UNITS.some(u=>u.rows.includes(sel)))doiGoc(GEN.has(sel)?TOP:sel)}
@@ -1072,7 +1079,7 @@ function vePanel(){
     h('dl',dong),
     h('div.hd',con(id).length&&id!==goc?h('button.nut.nho',{onclick:()=>doiGoc(id)},'Xem cây từ người này'):'',
       !con(id).length&&!vc(id).some(x=>con(x).length)&&(p.father||p.mother)?h('button.nut.nho',{onclick:()=>doiGoc(id)},'Xem tiên tổ'):'',
-      toi===id?h('button.nut.nho',{onclick:()=>{toi=null;LS.del(KHO+'.toi');vePanel()}},'Bỏ chọn “đây là tôi”'):h('button.nut.nho',{onclick:()=>{toi=id;LS.set(KHO+'.toi',id);vePanel();toast('Đã nhớ. Bấm vào người khác để xem bạn gọi họ là gì.')}},'Đây là tôi'),
+      toi===id?h('button.nut.nho',{onclick:()=>{toi=null;LS.del('giaphahobach.toi');vePanel()}},'Bỏ chọn “đây là tôi”'):h('button.nut.nho',{onclick:()=>{toi=id;LS.set('giaphahobach.toi',id);vePanel();toast('Đã nhớ. Bấm vào người khác để xem bạn gọi họ là gì.')}},'Đây là tôi'),
       h('button.nut.nho',{onclick:async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã chép liên kết.')}catch{toast(location.href,8000)}}},'Chép liên kết')),
     editing?h('div.sua',h('div.hd',{style:'margin-top:0'},h('button.nut.chinh',{onclick:()=>form(id)},'Sửa thông tin'),h('button.nut',{onclick:()=>themCon(id)},'Thêm con'),
       h('button.nut',{onclick:()=>form(null,{gender:p.gender==='f'?'m':'f',spouses:[id]})},p.gender==='f'?'Thêm chồng':'Thêm vợ'),
@@ -1184,16 +1191,16 @@ async function ngat(){
   if(soThayDoi())await luuGitHub(true);
   const n=soThayDoi();
   if(!await hoi('Đăng xuất?',n?`Còn ${n} thay đổi chưa lưu được lên GitHub, vẫn giữ trên máy này tới lần đăng nhập sau.`:'Máy này sẽ trở về chế độ chỉ xem.','Đăng xuất'))return;
-  clearTimeout(henLuu);henLuu=0;LS.del('giapha.gh');SS.del('giapha.gh');SS.del(KHO+'.sua');loiLuu='';editing=false;undo=[];
+  clearTimeout(henLuu);henLuu=0;LS.del('giaphahobach.gh');SS.del('giaphahobach.gh');SS.del('giaphahobach.sua');loiLuu='';editing=false;undo=[];
   if(n)data=clone(base);
   render();
 }
 function hoanTac(){if(!undo.length)return;data=JSON.parse(undo.pop());luuNhap();henGio();render()}
 function thoat(){
-  const n=soThayDoi(),ra=()=>{editing=false;SS.del(KHO+'.sua');render()};
+  const n=soThayDoi(),ra=()=>{editing=false;SS.del('giaphahobach.sua');render()};
   if(!n||GH.cfg()){if(n)luuGitHub(true);ra();return}
   hop('Xong rồi?',h('p',`Còn ${n} thay đổi mới chỉ nằm trên máy này, người khác chưa thấy.`),
-    [{t:'Bỏ hết thay đổi',cls:'xoa',run(){data=clone(base);undo=[];LS.del(KHO+'.nhap');ra()}},{t:'Để đó',run:ra},{t:'Kết nối để lưu',cls:'chinh',run(){setTimeout(()=>ketNoi(()=>luuGitHub()))}}]);
+    [{t:'Bỏ hết thay đổi',cls:'xoa',run(){data=clone(base);undo=[];LS.del('giaphahobach.nhap');ra()}},{t:'Để đó',run:ra},{t:'Kết nối để lưu',cls:'chinh',run(){setTimeout(()=>ketNoi(()=>luuGitHub()))}}]);
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&editing&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('dialog')){e.preventDefault();hoanTac()}if(e.key==='Escape'&&sel&&!$('dialog'))chon(null)});
 
@@ -1222,7 +1229,7 @@ function veGio(){
 function taiLich(L){
   const z=n=>String(n).padStart(2,'0'),f=j=>{const x=AL.tu(j);return`${x.y}${z(x.m)}${z(x.d)}`},ly=AL.sangAm(AL.nay()).y,out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gia pha//VI','CALSCALE:GREGORIAN'];
   const tx=t=>t.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
-  for(const{p}of L)for(let y=ly;y<ly+6;y++){const j=AL.sangDuong(p.gio.d,p.gio.m,y);if(j<AL.nay())continue;out.push('BEGIN:VEVENT',`UID:${p.id}-${y}@giapha`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${f(j)}`,`DTEND;VALUE=DATE:${f(j+1)}`,`SUMMARY:${tx('Giỗ '+p.name)}`,`DESCRIPTION:${tx(gioText(p.gio)+(p.burial?'. Mộ phần: '+p.burial:''))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P3D',`DESCRIPTION:${tx('Còn 3 ngày: giỗ '+p.name)}`,'END:VALARM','END:VEVENT')}
+  for(const{p}of L)for(let y=ly;y<ly+6;y++){const j=AL.sangDuong(p.gio.d,p.gio.m,y);if(j<AL.nay())continue;out.push('BEGIN:VEVENT',`UID:${p.id}-${y}@giaphahobach`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${f(j)}`,`DTEND;VALUE=DATE:${f(j+1)}`,`SUMMARY:${tx('Giỗ '+p.name)}`,`DESCRIPTION:${tx(gioText(p.gio)+(p.burial?'. Mộ phần: '+p.burial:''))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P3D',`DESCRIPTION:${tx('Còn 3 ngày: giỗ '+p.name)}`,'END:VALARM','END:VEVENT')}
   out.push('END:VCALENDAR');taive('ngay-gio.ics',new Blob([out.join('\r\n')],{type:'text/calendar'}));toast('Mở tệp vừa tải để thêm ngày giỗ 5 năm tới vào lịch.');
 }
 /* ============ XƯNG HÔ ============ */
@@ -1243,6 +1250,13 @@ function veKin(){
 
 /* ============ KHUNG ============ */
 let tab='tree';
+// sang gia phả bên kia: lưu nốt thay đổi rồi mới chuyển
+document.querySelectorAll('#ben a').forEach(a=>a.addEventListener('click',async e=>{
+  e.preventDefault();if(a.hasAttribute('aria-current'))return;
+  if(henLuu)await luuGitHub(true);
+  for(let k=0;dangLuu&&k<50;k++)await new Promise(r=>setTimeout(r,100));
+  clearTimeout(henLuu);henLuu=0;location.href=a.href;
+}));
 const TABS=[['tree','Cây gia phả'],['list','Danh sách'],['gio','Ngày giỗ'],['kin','Xưng hô']];
 function doiTab(t){tab=t;for(const[k]of TABS)$('#v-'+k).hidden=k!==t;sel=null;vePanel();veDau();veTab();if(t==='tree')requestAnimationFrame(vuaKhung)}
 function veTab(giu){if(tab==='tree')veCay({giu});if(tab==='list')veList();if(tab==='gio')veGio();if(tab==='kin')veKin()}
@@ -1258,14 +1272,14 @@ function veDau(){
 function render(){index();if(!P.has(goc))goc=data.root;if(sel&&!P.has(sel))sel=null;veDau();veEditbar();veTab(true);vePanel()}
 function xetBanCu(){
   if(!GH.cfg())return;
-  if(MUC)return;let k=null;try{k=Object.keys(localStorage).filter(x=>/^giapha_unified_tree_v\d+$/.test(x)).sort((a,b)=>b.match(/\d+$/)-a.match(/\d+$/))[0]}catch{}
-  if(!k||LS.get('giapha.cu_xong'))return;
+  return;let k=null;try{k=Object.keys(localStorage).filter(x=>/^giapha_unified_tree_v\d+$/.test(x)).sort((a,b)=>b.match(/\d+$/)-a.match(/\d+$/))[0]}catch{}
+  if(!k||LS.get('giaphahobach.cu_xong'))return;
   const v=k.match(/v\d+$/)[0],mem=LS.get(k);if(!Array.isArray(mem)||!mem.length)return;
   let title='';try{title=localStorage.getItem('giapha_title_'+v)||''}catch{}
   const m=tuBanCu(mem,LS.get('giapha_ancestors_info_'+v),title),bar=$('#oldbar');
-  const xong=()=>{LS.set('giapha.cu_xong',1);bar.hidden=true};
+  const xong=()=>{LS.set('giaphahobach.cu_xong',1);bar.hidden=true};
   bar.replaceChildren(h('span',`Trên máy này còn dữ liệu bạn đã nhập ở trang cũ (${m.people.length} người).`),h('button.nut.nho',{onclick:xong},'Bỏ qua'),
-    h('button.nut.nho.chinh',{onclick:()=>{xong();editing=true;SS.set(KHO+'.sua',1);sua(()=>{data=m;goc=m.root;sel=null});veCay();toast('Đã nhập dữ liệu cũ. Xem lại rồi bấm “Lưu lên GitHub”.',6000)}},'Dùng dữ liệu đó'));
+    h('button.nut.nho.chinh',{onclick:()=>{xong();editing=true;SS.set('giaphahobach.sua',1);sua(()=>{data=m;goc=m.root;sel=null});veCay();toast('Đã nhập dữ liệu cũ. Xem lại rồi bấm “Lưu lên GitHub”.',6000)}},'Dùng dữ liệu đó'));
   bar.hidden=false;
 }
 async function tai(){
@@ -1275,13 +1289,13 @@ async function tai(){
   if(!r){ // lấy bản mới hơn giữa trang và kho
     const lay=async(u,o)=>{const x=await fetch(u+TEP+'?t='+Date.now(),{cache:'no-store',...o});if(!x.ok)throw x.status;return chuan(await x.json())};
     const kq=await Promise.allSettled([lay(''),lay(RAW(),{signal:AbortSignal.timeout(4000)})]);r=kq.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
-    if(!r&&MUC&&kq[0].reason===404)r=chuan(JSON.parse($('#seed').textContent));
+    if(!r&&kq[0].reason===404)r=chuan(JSON.parse($('#seed').textContent)); // chưa lưu lần nào
   }
   if(!r){$('#empty').replaceChildren(h('h2','Không tải được gia phả'),h('p',`Kiểm tra mạng, hoặc xem kho đã có tệp ${TEP} chưa.`),h('button.nut.chinh',{onclick:()=>location.reload()},'Thử lại'));$('#empty').hidden=false;$('#btnEdit').hidden=true;return}
   base=r;data=clone(r);
-  const n=LS.get(KHO+'.nhap');
+  const n=LS.get('giaphahobach.nhap');
   if(GH.cfg()&&n?.data?.people&&n?.base?.people){base=n.base;data=n.data;editing=true}
-  if(SS.get(KHO+'.sua')&&GH.cfg())editing=true;
+  if(SS.get('giaphahobach.sua')&&GH.cfg())editing=true;
   goc=data.root;
   $('#btnEdit').onclick=moSua;
   render();vuaKhung();xetBanCu();if(editing){henGio(2000);setTimeout(nhacTK,1200)}
