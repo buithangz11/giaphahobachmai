@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796971072968,
+ "updated": 1796971090168,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -22,7 +22,7 @@
   {"id":"pmxilswgo2kb","name":"Bạch Thị Chiển","gender":"f","birth":"1962","father":"bach1","mother":"pmxils45iwcm","order":1},
   {"id":"pmxiltdx6fb1","name":"Bạch Thị Xuyên","gender":"f","birth":"1964","father":"bach1","mother":"pmxils45iwcm","order":2},
   {"id":"pmxiltpqrahx","name":"Bạch Thị Dạnh","gender":"f","birth":"1968","father":"bach1","mother":"pmxils45iwcm","order":4},
-  {"id":"pmxilulqd742","name":"Bạch Thị Như","gender":"m","birth":"1670","father":"bach1","mother":"pmxils45iwcm","order":5},
+  {"id":"pmxilulqd742","name":"Bạch Thị Như","gender":"f","birth":"1670","father":"bach1","mother":"pmxils45iwcm","order":5},
   {"id":"pmxiluwimbyi","name":"Bạch Thị Nhiên","gender":"f","birth":"1976","father":"bach1","mother":"pmxils45iwcm","order":6},
   {"id":"pmxilvfwn1q0","name":"Bùi Văn Dao","gender":"m","birth":"1990","mother":"pmxilswgo2kb","order":1},
   {"id":"pmxilvpxktfd","name":"Bùi Khương Duy","gender":"m","birth":"1992","mother":"pmxilswgo2kb","order":2},
@@ -45,6 +45,7 @@
   {"id":"pmxim5ii27xu","name":"Bùi Thị ....","gender":"f","father":"pmxim4ja720t"},
   {"id":"pmxim5qjnazi","name":"Bùi Hải Ly","gender":"f","birth":"2000","spouses":["pmxim4ja720t"]},
   {"id":"pmxim5xto96p","name":"Bùi Thị","gender":"f","father":"pmxim4ja720t","mother":"pmxim5qjnazi"},
-  {"id":"pmxim6b7wesv","name":"Bùi Văn Giáp","gender":"m","birth":"1994","father":"pmxilulqd742","order":1}
+  {"id":"pmxim6b7wesv","name":"Bùi Văn Giáp","gender":"m","birth":"1994","father":"pmxilulqd742","order":1},
+  {"id":"pmxim6jbx9as","name":"Bùi Văn Tiến","gender":"m","birth":"1998","father":"pmxilulqd742","order":2}
  ]
 }
