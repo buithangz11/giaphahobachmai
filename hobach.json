@@ -5,9 +5,9 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796971302812,
+ "updated": 1796971349025,
  "people": [
-  {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934","father":"pmxim9sjyxm2"},
+  {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
   {"id":"b3s","name":"Bạch Thị Diệu","gender":"f","birth":"21/6/1966","spouses":["b3"],"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","father":"bach1","order":3},
   {"id":"b11","name":"Bùi Văn Thắng","gender":"m","birth":"12/6/1987","father":"b3","mother":"b3s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b11s"]},
@@ -18,7 +18,7 @@
   {"id":"b1791269585350","name":"Bùi Thảo Hiền","gender":"f","birth":"19/5/2013","father":"b1791269565412","mother":"b1791269565412s"},
   {"id":"b1791269597517","name":"Bùi Gia Huy","gender":"m","birth":"2019","father":"b1791269565412","mother":"b1791269565412s"},
   {"id":"bpmxhk5f772ik","name":"Bùi Thanh Hằng","gender":"f","birth":"15/11/2026","father":"b11","mother":"b11s","order":2},
-  {"id":"pmxils45iwcm","name":"Bùi Thị Thịnh","gender":"f","birth":"1935","dead":true,"death":"2026","spouses":["bach1"],"father":"pmxima9n3e6r","mother":"pmximagbjt4k"},
+  {"id":"pmxils45iwcm","name":"Bùi Thị Thịnh","gender":"f","birth":"1935","dead":true,"death":"2026","spouses":["bach1"]},
   {"id":"pmxilswgo2kb","name":"Bạch Thị Chiển","gender":"f","birth":"1962","father":"bach1","mother":"pmxils45iwcm","order":1},
   {"id":"pmxiltdx6fb1","name":"Bạch Thị Xuyên","gender":"f","birth":"1964","father":"bach1","mother":"pmxils45iwcm","order":2},
   {"id":"pmxiltpqrahx","name":"Bạch Thị Dạnh","gender":"f","birth":"1968","father":"bach1","mother":"pmxils45iwcm","order":4},
@@ -54,10 +54,6 @@
   {"id":"pmxim8c0h9lz","name":"Bùi Hải Đăng","gender":"m","birth":"2003","mother":"pmxiluwimbyi"},
   {"id":"pmxim8pybji8","name":"Bùi Văn Linh","gender":"m","birth":"1997","spouses":["pmxim84ax0uq"],"order":2},
   {"id":"pmxim8zib1aw","name":"Bùi Thị fdd","gender":"f","father":"pmxim8pybji8","mother":"pmxim84ax0uq"},
-  {"id":"pmxim94i4a1r","name":"Bùi Thị","gender":"f","father":"pmxim8pybji8","mother":"pmxim84ax0uq"},
-  {"id":"pmxim9sjyxm2","name":"Bạch Công Tệt","gender":"m"},
-  {"id":"pmxim9znjvu7","name":"Bùi Thị À","gender":"f","spouses":["pmxim9sjyxm2"]},
-  {"id":"pmxima9n3e6r","name":"Bùi Văn","gender":"m"},
-  {"id":"pmximagbjt4k","name":"Bùi thị","gender":"f"}
+  {"id":"pmxim94i4a1r","name":"Bùi Thị","gender":"f","father":"pmxim8pybji8","mother":"pmxim84ax0uq"}
  ]
 }
